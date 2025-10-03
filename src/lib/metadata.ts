@@ -2,20 +2,21 @@ import { Metadata } from "next";
 
 export function demoMetadata(): () => Promise<Metadata> {
     const demo = {
-        id: "simple-chatbot",
-        name: "Simple Chatbot",
+        id: "structured-output",
+        name: "Structured Output",
         description:
-            "A simple chatbot with streaming responses.",
-        tags: ["chat"],
-        added: "2025-01-27",
+            "A recipe generator that utilizes Genkit's structured output with incremental streaming.",
+        tags: ["structured-output"],
+        added: "2025-10-03",
         complexity: 1,
         files: [
             {
                 name: "api/route.ts",
-                combine: ["@/common/genkit-beta.ts", "api/route.ts"],
+                combine: ["@/common/genkit.ts", "api/route.ts"],
             },
+            "schema.ts",
         ],
-    };
+    }
 
     return async function () {
         if (!demo) return {};

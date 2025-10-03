@@ -1,7 +1,7 @@
-# Genkit Simple Chatbot
+# Genkit Structured Output (Recipe Generator)
 
-A simple streaming chatbot built with [Genkit](https://github.com/genkit-ai/genkit), React, and Google Gemini models.  
-This project demonstrates how to build a conversational UI with real-time streaming responses using Genkit's beta features and Google AI.
+A simple recipe generator built with [Genkit](https://github.com/genkit-ai/genkit), React, and Google Gemini models.  
+This project demonstrates how to build a UI for generating structured recipe outputs using Genkit's beta features and Google AI.
 
 ## Features
 
@@ -16,25 +16,19 @@ This project demonstrates how to build a conversational UI with real-time stream
 
 ```
 src/
-  schema.ts                # Zod schemas for request/response validation
+  schema.ts                # Zod schemas for recipe structure
   common/
-    genkit-beta.ts         # Genkit beta setup and model configuration
-    genkit.ts              # (Optional) Genkit core setup
+    genkit.ts              # Genkit setup and model configuration
   app/
+    app.tsx                # Main recipe generator UI component
+    page.tsx               # Next.js page entrypoint
     api/
-      simple-chatbot/
-        route.ts           # API route for chat streaming
-    ...                    # Next.js app files
+      structured-output/
+        route.ts           # API route for recipe generation
   components/
-    chat.tsx               # Main chat UI component
-    code-block.tsx         # Utility for rendering code blocks
-    ui/                    # Reusable UI components
+    ui/                    # Reusable UI components (Button, Card, Input, Label)
   lib/
-    use-agent.ts           # React hook for chat state and streaming
     utils.ts               # Utility functions for API calls and streaming
-    genkit-endpoint.ts     # Helper for Genkit endpoints
-    firebase.ts            # Firebase client setup
-    firebase-admin.ts      # Firebase admin setup
     metadata.ts            # Metadata helpers
 ```
 

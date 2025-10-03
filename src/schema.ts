@@ -1,12 +1,22 @@
 import { MessageSchema, PartSchema, z } from "genkit";
 import { ToolRequestPartSchema, ToolResponsePartSchema } from "genkit/model";
 
-export const SimpleChatbotRequestSchema = z.object({
-    system: z.string().optional(),
-    history: z.array(MessageSchema).default([]),
-    content: z.array(PartSchema),
+export const RecipeInputSchema = z.object({
+    ingredient: z.string().describe('Main ingredient or cuisine type'),
+    dietaryRestrictions: z.string().optional().describe('Any dietary restrictions'),
 });
-export type SimpleChatbotRequest = z.infer<typeof SimpleChatbotRequestSchema>;
+
+export const RecipeSchema = z.object({
+    title: z.string(),
+    description: z.string(),
+    prepTime: z.string(),
+    cookTime: z.string(),
+    servings: z.number(),
+    ingredients: z.array(z.string()),
+    instructions: z.array(z.string()),
+    tips: z.array(z.string()).optional(),
+});
+export type Recipe = z.infer<typeof RecipeSchema>;
 
 export const GenerateRequestSchema = z.object({
     system: z.array(PartSchema).optional(),
