@@ -29,6 +29,9 @@ src/
     ui/                    # Reusable UI components (Button, Card, Input, Label)
   lib/
     utils.ts               # Utility functions for API calls and streaming
+    genkit-endpoint.ts     # Helper for Genkit endpoints
+    firebase.ts            # Firebase client setup
+    firebase-admin.ts      # Firebase admin setup
     metadata.ts            # Metadata helpers
 ```
 
